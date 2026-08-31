@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# 运行时数据
+.chroma/
+.geo.db
+geo_test.db
+.env
+
+# 编辑器/系统
+.vscode/
+.idea/
+.DS_Store

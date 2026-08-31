@@ -1,0 +1,14 @@
+{
+  "name": "geo-agent-platform",
+  "type": "container",
+  "language": "docker",
+  "dockerfilePath": "./Dockerfile",
+  "healthCheckPath": "/healthz",
+  "env": [
+    { "key": "PORT", "value": "8080" },
+    { "key": "PROVIDER", "value": "mock" },
+    { "key": "SCHEDULER_ENABLED", "value": "true" },
+    { "key": "REQUIRE_AUTH", "value": "true" },
+    { "key": "CORS_ORIGINS", "value": "*" }
+  ]
+}

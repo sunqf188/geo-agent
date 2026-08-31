@@ -1,0 +1,23 @@
+# ===== .dockerignore =====
+# 排除本地环境/产物，减小镜像体积并避免把本机配置带入库
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.git/
+.gitignore
+
+# 本地数据（容器内重新生成，符合临时磁盘试用方案）
+.geo.db
+.chroma/
+data/
+
+# 本地密钥与 compose（部署用环境变量在运行时注入，不进镜像）
+.env
+.env.*
+!*.example
+
+# 测试与本地编排（非运行所需）
+tests/
+docker-compose.yml

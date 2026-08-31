@@ -1,0 +1,15 @@
+[Unit]
+Description=GEO Agent SaaS Platform
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/geo-agent
+Environment=PORT=8080
+ExecStartPre=/opt/geo-agent/start.sh
+ExecStart=/opt/geo-agent/.venv/bin/uvicorn src.api.main:app --host 0.0.0.0 --port 8080
+Restart=on-failure
+User=geoagent
+
+[Install]
+WantedBy=multi-user.target

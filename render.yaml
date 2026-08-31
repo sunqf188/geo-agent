@@ -1,0 +1,20 @@
+# Render 一键部署声明（Web Service · Docker）
+# 用法：把本包推到 GitHub(可私有) → Render 新建 Blueprint → 选本文件 → 自动 build+run。
+services:
+  - type: web
+    name: geo-agent-platform
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: PROVIDER
+        value: mock
+      - key: SCHEDULER_ENABLED
+        value: "true"
+      - key: REQUIRE_AUTH
+        value: "false"
+      - key: CORS_ORIGINS
+        value: "*"
